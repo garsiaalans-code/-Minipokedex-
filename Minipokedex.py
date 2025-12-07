@@ -15,7 +15,7 @@ def crear_archivo_texto_si_no_existe():
 
 
 def mostrar_coleccion():
-    print("\n--- Colección completa (archivo de texto) ---")
+    print("\n--- Colección completa ---")
     f = None
     try:
         f = open(TEXT_FILE, "r", encoding="utf-8")
@@ -180,7 +180,7 @@ def agregar_pokemon():
         print("El nombre no puede estar vacío.")
         return
 
-    tipo = input("Tipo principal (fuego, agua, planta, etc.): ").strip() or "Desconocido"
+    tipo = input("Tipo principal (fuego, agua, planta, tierra, electricidad, metal, pierdra etc.): ").strip() or "Desconocido"
     region = input("Región (Kanto, Johto, etc.): ").strip() or "Desconocida"
 
     generacion = leer_entero_en_rango("Generación (1-9): ", 1, 9)
@@ -208,7 +208,7 @@ def agregar_pokemon():
     guardar_stats_binarias(stats)
 
     print(f"\nPokémon '{nombre}' agregado correctamente.\n"
-          "Recuerda que necesitas al menos 5 registros para la tarea.")
+          )
 
 
 def menu():
@@ -226,7 +226,6 @@ def menu():
 
         try:
             if not opcion.strip():
-                # Ejemplo de raise en el menú
                 raise ValueError("La opción no puede estar vacía.")
             if opcion not in ("1", "2", "3", "4", "5"):
                 raise ValueError("Opción no válida. Debe ser un número del 1 al 5.")
